@@ -3,6 +3,6 @@
 }:
 pkgs.mkShell {
   buildInputs = with pkgs; [
-    jdk17
+    jdk21
   ];
 }
