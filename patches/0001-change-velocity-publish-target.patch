@@ -1,12 +1,12 @@
 diff --git a/build-logic/src/main/kotlin/velocity-publish.gradle.kts b/build-logic/src/main/kotlin/velocity-publish.gradle.kts
-index 8b20d66b..1e85878a 100644
+index b4edec0..1e85878 100644
 --- a/build-logic/src/main/kotlin/velocity-publish.gradle.kts
 +++ b/build-logic/src/main/kotlin/velocity-publish.gradle.kts
 @@ -8,8 +8,8 @@ extensions.configure<PublishingExtension> {
          maven {
              credentials(PasswordCredentials::class.java)
  
--            name = if (version.toString().endsWith("SNAPSHOT")) "paperSnapshots" else "paper" // "paper" is seemingly not defined
+-            name = if (version.toString().endsWith("SNAPSHOT")) "paperSnapshots" else "paperReleases"
 -            val base = "https://artifactory.papermc.io/artifactory"
 +            name = "diogotcRepository"
 +            val base = "https://repo.diogotc.com"
@@ -14,7 +14,7 @@ index 8b20d66b..1e85878a 100644
              val snapshotsRepoUrl = "$base/snapshots/"
              setUrl(if (version.toString().endsWith("SNAPSHOT")) snapshotsRepoUrl else releasesRepoUrl)
 diff --git a/proxy/build.gradle.kts b/proxy/build.gradle.kts
-index c7164c15..71efbd48 100644
+index e78473f..d4b2f6a 100644
 --- a/proxy/build.gradle.kts
 +++ b/proxy/build.gradle.kts
 @@ -6,6 +6,7 @@ plugins {
